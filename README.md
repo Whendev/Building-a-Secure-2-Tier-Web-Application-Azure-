@@ -111,16 +111,16 @@ By default, Azure allows **all** traffic between resources in the same VNet. An 
 2. Delete the inbound **SSH** rule created with the VM.
 3. Under **Inbound security rules**, add these two rules:
 
-| Setting | Rule 1 | Rule 2 |
+| Setting | Rule 1 |
 | --- | --- | --- |
-| Name | `Allow-Web-Subnet` | `Deny-Other-VNet` |
-| Source | IP Addresses: `10.0.1.0/24` | Service Tag: `VirtualNetwork` |
-| Source port ranges | `*` | `*` |
+| Name | `Allow-Web-Subnet` |
+| Source | IP Addresses: `10.0.1.0/24` |
+| Source port ranges | `*` |
 | Destination | Any | Any |
-| Destination port ranges | `*` | `*` |
-| Protocol | Any | Any |
-| Action | Allow | Deny |
-| Priority | `100` | `200` |
+| Destination port ranges | `*` |
+| Protocol | Any |
+| Action | Allow |
+| Priority | `100` |
 
 Lower priority numbers are processed first, so web subnet traffic is allowed before the deny rule applies.
 
