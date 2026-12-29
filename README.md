@@ -1,5 +1,5 @@
 # Lab 02: Building a Secure 2-Tier Web Application
-
+[Video Walkthrough](https://www.loom.com/share/45af9b77d88b408199524a3e3a1e5d83)
 ## Table of Contents
 
 - [1. Objective](#1-objective)
