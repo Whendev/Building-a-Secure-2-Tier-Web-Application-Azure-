@@ -103,20 +103,18 @@ This lab introduces:
    - Public IP: **None**
 6. Click **Review + create**, then **Create**.
 
-### Phase 4: Lock Down the Database
-
-By default, Azure allows **all** traffic between resources in the same VNet. An allow rule alone does not restrict anything, so you also need a deny rule.
+### Phase 4: Configure the Database NSG
 
 1. Open `vm-db-ww`, go to **Networking** and open its NSG (for example `vm-db-ww-nsg`).
 2. Delete the inbound **SSH** rule created with the VM.
-3. Under **Inbound security rules**, add these two rules:
+3. Under **Inbound security rules**, add this rule:
 
-| Setting | Rule 1 |
-| --- | --- | --- |
+| Setting | Value |
+| --- | --- |
 | Name | `Allow-Web-Subnet` |
 | Source | IP Addresses: `10.0.1.0/24` |
 | Source port ranges | `*` |
-| Destination | Any | Any |
+| Destination | Any |
 | Destination port ranges | `*` |
 | Protocol | Any |
 | Action | Allow |
@@ -127,32 +125,20 @@ Lower priority numbers are processed first, so web subnet traffic is allowed bef
 ## 7. Validation
 
 1. Note the public IP of `vm-web-ww` and the private IP of `vm-db-ww` (usually `10.0.2.4`).
-2. On macOS or Linux, protect your key: `chmod 400 key_webapp_ww.pem`
-3. Connect to the web server:
+2. Connect to the web server:
 
-   ```bash
+   ```powershell
    ssh -i key_webapp_ww.pem azureuser@<web-public-ip>
    ```
 
-4. From the web server, ping the database server, then press **Ctrl + C** to stop:
+3. From the web server, ping the database server, then press **Ctrl + C** to stop:
 
-   ```bash
+   ```powershell
    ping 10.0.2.4
    ```
 
    Expected result: you receive replies.
-
-5. **Optional:** to reach the database server by SSH, run these on your own computer. The private key never gets copied to the web server.
-
-   ```bash
-   ssh-add key_webapp_ww.pem
-   ssh -J azureuser@<web-public-ip> azureuser@10.0.2.4
-   ```
-
-   On Windows, start the `ssh-agent` service first.
-
-6. **Test the deny rule:** in **Network Watcher > IP flow verify**, select `vm-db-ww`, choose inbound TCP, use local port `22`, remote IP `10.0.3.4` and any remote port. Expected result: **Access denied** by `Deny-Other-VNet`.
-
+   
 ## 8. Security Considerations
 
 | Area | Recommendation |
